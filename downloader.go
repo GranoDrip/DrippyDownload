@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"strconv"
+	"syscall"
 
 	"github.com/wailsapp/wails/v3/pkg/application"
 )
@@ -104,6 +105,8 @@ func (d *DownloaderService) Download(url string, format string, outputDir string
 	}
 
 	cmd := exec.Command(ytDlpPath, args...)
+	cmd.SysProcAttr = &syscall.SysProcAttr{HideWindow: true}
+
 	stdout, err := cmd.StdoutPipe()
 	if err != nil {
 		return "", err
