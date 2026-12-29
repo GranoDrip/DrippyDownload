@@ -36,30 +36,18 @@ func main() {
 	app := application.New(application.Options{
 		Name:        "DrippyDownload",
 		Description: "A useful software",
+		//TODO: Aggiungere servicies
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),
 		},
-		Mac: application.MacOptions{
-			ApplicationShouldTerminateAfterLastWindowClosed: true,
-		},
 	})
 
-	// Create a new window with the necessary options.
-	// 'Title' is the title of the window.
-	// 'Mac' options tailor the window when running on macOS.
-	// 'BackgroundColour' is the background colour of the window.
-	// 'URL' is the URL that will be loaded into the webview.
 	app.Window.NewWithOptions(application.WebviewWindowOptions{
-		Title: "Window 1",
-		// Window sized to the golden ratio (1000 / 618 ≈ 1.618).
-		Width:  1000,
-		Height: 618,
-		Mac: application.MacWindow{
-			InvisibleTitleBarHeight: 50,
-			Backdrop:                application.MacBackdropTranslucent,
-			TitleBar:                application.MacTitleBarHiddenInset,
-		},
-		BackgroundColour: application.NewRGB(255, 255, 255),
+		Title:            "DrippyDownload",
+		Width:            800,
+		Height:           800,
+		DisableResize:    true,
+		BackgroundColour: application.NewRGB(255, 255, 255), // COLORE DEL BACKGROUND ( Default )
 		URL:              "/",
 	})
 

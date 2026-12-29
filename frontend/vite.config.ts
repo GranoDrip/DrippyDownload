@@ -10,4 +10,7 @@ export default defineConfig({
     strictPort: true,
   },
   plugins: [react(), wails("./bindings")],
+  resolve: {
+    dedupe: ["react", "react-dom"],
+  },
 });

@@ -1,5 +1,156 @@
-h1{
-    text-align: center;
-    text-transform: capitalize;
-    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+@import './commons.css';
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.header-title {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+  line-height: 1.1;
+}
+
+.header-subtitle {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--secondary);
+  margin-top: 8px;
+}
+
+/* Download Bar (Form Container) */
+.download-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 680px;
+  background-color: var(--white);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-lg);
+  padding: 6px 6px 6px 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.download-bar:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+}
+
+/* Input Field */
+.url-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--primary);
+  padding: 10px 0;
+}
+
+.url-input::placeholder {
+  color: var(--outline);
+}
+
+/* Select Format */
+.format-select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.format-select {
+  appearance: none;
+  background-color: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+  padding: 10px 32px 10px 14px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--primary);
+  cursor: pointer;
+  outline: none;
+  transition: background-color var(--transition);
+}
+
+.format-select:hover {
+  background-color: var(--surface-container-high);
+}
+
+.format-select-icon {
+  position: absolute;
+  right: 10px;
+  pointer-events: none;
+  color: var(--secondary);
+}
+
+/* Download Button */
+.download-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: var(--radius-md);
+  background-color: var(--primary);
+  color: var(--white);
+  cursor: pointer;
+  transition: background-color var(--transition), opacity var(--transition);
+  flex-shrink: 0;
+}
+
+.download-btn:hover:not(:disabled) {
+  background-color: var(--primary-container);
+}
+
+.download-btn:disabled {
+  background-color: var(--surface-container-high);
+  color: var(--outline);
+  cursor: not-allowed;
+}
+
+/* Status / Feedback */
+.status-message {
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--secondary);
+}
+
+.status-message.error {
+  color: var(--error);
 }
