@@ -1,11 +1,12 @@
-import { Download } from 'lucide-react';
+import { Download, Loader2 } from 'lucide-react';
 
 interface DownloadButtonProps {
   onClick: () => void;
   disabled?: boolean;
+  isLoading?: boolean;
 }
 
-export function DownloadButton({ onClick, disabled }: DownloadButtonProps) {
+export function DownloadButton({ onClick, disabled, isLoading }: DownloadButtonProps) {
   return (
     <button
       type="button"
@@ -14,7 +15,7 @@ export function DownloadButton({ onClick, disabled }: DownloadButtonProps) {
       disabled={disabled}
       aria-label="Scarica"
     >
-      <Download size={18} />
+      {isLoading ? <Loader2 size={18} className="spin" /> : <Download size={18} />}
     </button>
   );
 }

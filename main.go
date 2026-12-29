@@ -28,6 +28,8 @@ func init() {
 // logs any error that might occur.
 func main() {
 
+	downloader := &DownloaderService{}
+
 	// Create a new Wails application by providing the necessary options.
 	// Variables 'Name' and 'Description' are for application metadata.
 	// 'Assets' configures the asset server with the 'FS' variable pointing to the frontend files.
@@ -36,7 +38,9 @@ func main() {
 	app := application.New(application.Options{
 		Name:        "DrippyDownload",
 		Description: "A useful software",
-		//TODO: Aggiungere servicies
+		Services: []application.Service{
+			application.NewService(downloader),
+		},
 		Assets: application.AssetOptions{
 			Handler: application.AssetFileServerFS(assets),
 		},
